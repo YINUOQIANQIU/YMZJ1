@@ -1,0 +1,80 @@
+{
+  "name": "云梦智间英语学习系统",
+  "version": "1.0.0",
+  "description": "功能丰富的英语学习平台",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "node 云梦智间服务器.js",
+    "electron": "electron .",
+    "electron-dev": "cross-env ELECTRON_IS_DEV=true electron .",
+    "electron-full": "node start-electron.js",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "build-mac": "electron-builder --mac",
+    "build-linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "form-data": "^4.0.0",
+    "fs": "^0.0.1-security",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "multiparty": "^4.2.3",
+    "pdf-parse": "^1.1.1",
+    "pdf-text-reader": "^5.1.0",
+    "pdf2json": "^4.0.0",
+    "sqlite3": "^5.1.7",
+    "xlsx": "^0.18.5"
+  },
+  "keywords": [
+    "英语学习",
+    "四六级",
+    "词汇",
+    "听力",
+    "写作",
+    "教育",
+    "AI"
+  ],
+  "author": "云梦智间团队",
+  "license": "MIT",
+  "devDependencies": {
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.yunmengzhijian.english-learning",
+    "productName": "云梦智间英语学习系统",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/**/*",
+      "!dist/**/*",
+      "!*.log",
+      "!*.md"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icons/app.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "icons/app.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "icons/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "icons/app.ico",
+      "uninstallerIcon": "icons/app.ico"
+    }
+  }
+}

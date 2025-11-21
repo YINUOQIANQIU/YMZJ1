@@ -1,0 +1,16 @@
+# Electron
+dist/
+build/
+*.deb
+*.rpm
+*.AppImage
+*.dmg
+*.exe
+
+# 日志文件
+*.log
+npm-debug.log*
+
+# 临时文件
+*.tmp
+*.temp
